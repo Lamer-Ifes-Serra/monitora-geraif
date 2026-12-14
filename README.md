@@ -1,170 +1,172 @@
-# GERAIF — Plataforma de Monitoramento Fotovoltaico
+# GERAIF — Photovoltaic Monitoring Platform
 
-Aplicação web desenvolvida para o monitoramento energético, meteorológico e operacional da usina fotovoltaica do projeto de Iniciação Científica (LAMER — IFES Campus Serra). A plataforma consolida dados de geração dos inversores, strings PV, estação meteorológica, análise de eficiência, qualidade de dados e geração de relatórios.
+[Português (PT-BR)](README.pt-BR.md)
+
+Web application developed for energy, meteorological, and operational monitoring of the photovoltaic plant in the Scientific Initiation research project (LAMER — IFES Campus Serra). The platform consolidates inverter generation data, PV strings, weather station observations, efficiency analysis, data quality checks, and report generation.
 
 ---
 
-## Especificações da Usina Configurada
+## Configured Plant Specifications
 
-Configuração padrão cadastrada em [`src/components/PlantSelector.tsx`](src/components/PlantSelector.tsx) (**Usina 119Kw 1**):
+Default configuration defined in [`src/components/PlantSelector.tsx`](src/components/PlantSelector.tsx) (**Usina 119Kw 1**):
 
-| Parâmetro | Especificação |
+| Parameter | Specification |
 | :--- | :--- |
-| **Potência DC instalada** | 140,25 kWp |
-| **Potência AC nominal** | 119 kW |
-| **Módulos fotovoltaicos** | 425 unidades |
-| **Potência nominal por módulo** | 330 Wp |
-| **Inversores** | 4 unidades |
+| **Installed DC Power** | 140.25 kWp |
+| **Nominal AC Power** | 119 kW |
+| **Photovoltaic Modules** | 425 units |
+| **Module Nominal Power** | 330 Wp |
+| **Inverters** | 4 units |
 
 ---
 
-## Stack Tecnológica
+## Tech Stack
 
-- **Frontend e SSR:** React 19, TypeScript 5.8, TanStack Start, TanStack Router (roteamento baseado em arquivos em `src/routes/`), TanStack React Query, Vite 8 (`@lovable.dev/vite-tanstack-config`) e Nitro.
-- **Interface e Gráficos:** Tailwind CSS v4, Radix UI (componentes base em `src/components/ui/`), Lucide React, Recharts e `write-excel-file`.
-- **Backend, Banco de Dados e Autenticação:** Supabase (PostgreSQL, Auth e Row-Level Security), server functions do TanStack Start, além de migrações SQL em `drizzle/migrations/` e `supabase/migrations/`.
-- **Qualidade e Testes:** Vitest, Testing Library (`@testing-library/react`, `@testing-library/jest-dom`), `jsdom`, ESLint e Prettier.
-
----
-
-## Módulos e Rotas da Aplicação
-
-As rotas autenticadas ficam em `src/routes/_authenticated/` e consomem os módulos de tela em `src/features/`:
-
-- **Públicas / Autenticação**
-  - `/auth` — Login, recuperação de senha e configuração inicial do primeiro administrador.
-  - `/reset-password` — Redefinição de senha.
-- **Visão Geral**
-  - `/visao-geral` — Painel consolidado com geração, irradiância, indicadores de tendência, previsão do tempo e insights automáticos.
-- **Monitoramento**
-  - `/monitoramento/desempenho` — Desempenho da usina (energia, yield, Performance Ratio).
-  - `/monitoramento/inversores` — Curvas em blocos de 15 min (visão diária) e acumulados por período para os 4 inversores.
-  - `/monitoramento/strings` — Monitoramento de strings PV e tensões por MPPT.
-  - `/monitoramento/meteorologia` — Dados da estação meteorológica, rosa dos ventos, médias por período e leituras paginadas.
-  - `/monitoramento/medicoes` — Medições elétricas AC/DC detalhadas.
-- **Análise**
-  - `/analise/eficiencia` — Comparação entre energia medida e esperada.
-  - `/analise/metas` — Acompanhamento de metas mensais/anuais (`src/lib/goals.ts`).
-  - `/analise/qualidade` — Integridade de recebimento por origem (estação e inversores), agrupamento por MPPT, lacunas de comunicação e outliers.
-- **Eventos**
-  - `/eventos/alarmes` — Alarmes e ocorrências com filtros por tags.
-  - `/eventos/datalogger` — Status de comunicação e sincronização do datalogger.
-- **Contribuições Ambientais e Relatórios**
-  - `/contribuicoes-ambientais` — Indicadores ambientais equivalentes.
-  - `/relatorios` — Pré-visualização e exportação (CSV com `;` e vírgula decimal, XLSX e PDF) em 5 temas:
-    1. `geracao` — Geração e Desempenho
-    2. `eletrico` — Medições Elétricas
-    3. `meteorologia` — Recurso Solar e Meteorologia
-    4. `eficiencia` — Eficiência Energética
-    5. `qualidade` — Qualidade dos Dados
-- **Configurações**
-  - `/configuracoes` — Parâmetros do sistema e gestão de usuários/perfis.
+- **Frontend & SSR:** React 19, TypeScript 5.8, TanStack Start, TanStack Router (file-based routing in `src/routes/`), TanStack React Query, Vite 8 (`@lovable.dev/vite-tanstack-config`), and Nitro.
+- **UI & Charts:** Tailwind CSS v4, Radix UI (base components in `src/components/ui/`), Lucide React, Recharts, and `write-excel-file`.
+- **Backend, Database & Auth:** Supabase (PostgreSQL, Auth, and Row-Level Security), TanStack Start server functions, and SQL migrations in `drizzle/migrations/` and `supabase/migrations/`.
+- **Quality & Testing:** Vitest, Testing Library (`@testing-library/react`, `@testing-library/jest-dom`), `jsdom`, ESLint, and Prettier.
 
 ---
 
-## Controle de Acesso (RBAC)
+## Application Modules & Routes
 
-Os níveis de operação ficam na tabela `user_roles`, são mapeados no cliente em [`src/lib/auth.tsx`](src/lib/auth.tsx) e revalidados no servidor em [`src/lib/users.functions.ts`](src/lib/users.functions.ts):
+Authenticated routes live under `src/routes/_authenticated/` and render domain screens from `src/features/`:
 
-| Perfil | Descrição | Permissões |
+- **Public / Authentication**
+  - `/auth` — Sign-in, password recovery, and initial administrator setup.
+  - `/reset-password` — Password reset flow.
+- **Overview**
+  - `/visao-geral` — Consolidated dashboard with generation, irradiance, trend indicators, weather forecast, and automated insights.
+- **Monitoring**
+  - `/monitoramento/desempenho` — Plant performance (energy, specific yield, Performance Ratio).
+  - `/monitoramento/inversores` — 15-minute daily curves and period aggregates across the 4 inverters.
+  - `/monitoramento/strings` — PV string monitoring and MPPT voltages.
+  - `/monitoramento/meteorologia` — Weather station telemetry, wind rose, period summaries, and paginated observations.
+  - `/monitoramento/medicoes` — Detailed AC/DC electrical measurements.
+- **Analysis**
+  - `/analise/eficiencia` — Measured vs. expected energy comparison.
+  - `/analise/metas` — Monthly and annual generation targets (`src/lib/goals.ts`).
+  - `/analise/qualidade` — Receipt integrity by source (weather station and inverters), MPPT grouping, communication gaps, and outliers.
+- **Events**
+  - `/eventos/alarmes` — Alarms and occurrences with tag-based quick filters.
+  - `/eventos/datalogger` — Datalogger communication and synchronization status.
+- **Environmental Contributions & Reports**
+  - `/contribuicoes-ambientais` — Environmental equivalency indicators.
+  - `/relatorios` — Preview and export (CSV with `;` separator and comma decimals, XLSX, and PDF) across 5 report themes:
+    1. `geracao` — Generation & Performance
+    2. `eletrico` — Electrical Measurements
+    3. `meteorologia` — Solar Resource & Meteorology
+    4. `eficiencia` — Energy Efficiency
+    5. `qualidade` — Data Quality
+- **Settings**
+  - `/configuracoes` — System settings and user/role management.
+
+---
+
+## Access Control (RBAC)
+
+Operation levels are stored in `user_roles`, mapped on the client in [`src/lib/auth.tsx`](src/lib/auth.tsx), and enforced server-side in [`src/lib/users.functions.ts`](src/lib/users.functions.ts):
+
+| Role | Description | Permissions |
 | :--- | :--- | :--- |
-| `admin` (Administrador) | Acesso total ao sistema | `view`, `ack_alarms`, `export`, `configure`, `manage_users` |
-| `operador` (Operador) | Monitora, trata alarmes e exporta dados | `view`, `ack_alarms`, `export` |
-| `analista` (Analista) | Visualiza análises e exporta dados | `view`, `export` |
-| `observador` (Observador) | Somente leitura de métricas e gráficos | `view` |
+| `admin` (Administrator) | Full system access | `view`, `ack_alarms`, `export`, `configure`, `manage_users` |
+| `operador` (Operator) | Monitors plant, handles alarms, and exports data | `view`, `ack_alarms`, `export` |
+| `analista` (Analyst) | Views analytics and exports data | `view`, `export` |
+| `observador` (Observer) | Read-only access to metrics and charts | `view` |
 
 ---
 
-## Banco de Dados e Ingestão de Telemetria
+## Database & Telemetry Ingestion
 
-### Tabelas e Funções SQL Principais
+### Main Tables and SQL Functions
 
-Definidas em [`src/integrations/supabase/types.ts`](src/integrations/supabase/types.ts) e nas migrações SQL:
+Defined in [`src/integrations/supabase/types.ts`](src/integrations/supabase/types.ts) and SQL migrations:
 
-- **Tabelas:** `weather_readings`, `inverter_readings`, `inverter_dc_readings`, `inverter_daily`, `profiles`, `user_roles`.
-- **Funções SQL / RPCs:** `weather_period_summary`, `weather_period_series`, `weather_daily_quality`, `inverter_ac_period`, `inverter_dc_period`, `inverter_dc_elec_daily`, `inverter_ops_daily`, `inverter_coverage_period`, `quality_gaps_outliers`, `quality_source_counts`, `has_role`.
+- **Tables:** `weather_readings`, `inverter_readings`, `inverter_dc_readings`, `inverter_daily`, `profiles`, `user_roles`.
+- **SQL Functions / RPCs:** `weather_period_summary`, `weather_period_series`, `weather_daily_quality`, `inverter_ac_period`, `inverter_dc_period`, `inverter_dc_elec_daily`, `inverter_ops_daily`, `inverter_coverage_period`, `quality_gaps_outliers`, `quality_source_counts`, `has_role`.
 
-### Ingestão da Estação Meteorológica
+### Weather Station Ingestion
 
-A rota [`src/routes/api/public/weather/ingest.ts`](src/routes/api/public/weather/ingest.ts) expõe um endpoint HTTPS para a ponte externa que lê os arquivos TXT do datalogger via FTP:
+[`src/routes/api/public/weather/ingest.ts`](src/routes/api/public/weather/ingest.ts) exposes an HTTPS endpoint for the external bridge reading TXT files from the datalogger via FTP:
 
-- `GET /api/public/weather/ingest` — Retorna `last_reading_at` e `last_file` para sincronização incremental.
-- `POST /api/public/weather/ingest` — Recebe o conteúdo TXT (60 campos separados por vírgula: estação, frequência, data/hora UTC e 56 variáveis de medição) no formato `text/plain` ou JSON (`{ "content", "filename" }`).
-- **Autenticação:** cabeçalho `x-ingest-token: <WEATHER_INGEST_TOKEN>` (ou `Authorization: Bearer <token>`).
-- **Regras de tratamento** ([`src/lib/weather-ingest.ts`](src/lib/weather-ingest.ts)): valores negativos são armazenados como `NULL` (sem dado); `0` é considerado válido; exceção para radiação líquida (`net_rad`) negativa no período noturno, que é preservada por representar balanço de onda longa.
+- `GET /api/public/weather/ingest` — Returns `last_reading_at` and `last_file` for incremental synchronization.
+- `POST /api/public/weather/ingest` — Accepts 60-field comma-separated TXT payloads (station, frequency, UTC date/time, and 56 measurements) as `text/plain` or JSON (`{ "content", "filename" }`).
+- **Authentication:** `x-ingest-token: <WEATHER_INGEST_TOKEN>` header (or `Authorization: Bearer <token>`).
+- **Sensor Parsing Rules** ([`src/lib/weather-ingest.ts`](src/lib/weather-ingest.ts)): negative values are stored as `NULL` (missing data); `0` is valid; exception for nighttime negative net radiation (`net_rad`), which is preserved as valid longwave balance.
 
-### Dados dos Inversores e Simulação
+### Inverter Data & Simulation Fallback
 
-As leituras reais AC/DC dos inversores são agregadas no servidor em blocos de 15 minutos alinhados à estação meteorológica. Quando não há medições reais para uma data selecionada, a aplicação utiliza dados simulados de [`src/data/simulatedData.ts`](src/data/simulatedData.ts) como fallback.
+Real AC/DC inverter readings are aggregated server-side into 15-minute blocks aligned with the weather station. When no real readings exist for a selected date, the app falls back to simulated data from [`src/data/simulatedData.ts`](src/data/simulatedData.ts).
 
 ---
 
-## Estrutura do Projeto
+## Project Structure
 
 ```text
 ├── drizzle/
-│   └── migrations/          # Migrações SQL versionadas (schema meteorológico, inversores e qualidade)
-├── public/                  # Arquivos estáticos (favicon, robots.txt)
+│   └── migrations/          # Versioned SQL migrations (weather, inverters, and data quality)
+├── public/                  # Static assets (favicon, robots.txt)
 ├── src/
-│   ├── assets/              # Logotipos GERAIF e imagem da tela de entrada
-│   ├── components/          # AppShell, seletor de usina/período, tooltips, gráficos e UI base
-│   ├── data/                # Dados simulados e histórico de fallback
-│   ├── features/            # Telas por domínio (overview, monitoring, analysis, events, reports, settings)
-│   ├── hooks/               # Hooks customizados (responsividade, zoom)
-│   ├── integrations/        # Clientes Supabase (browser/server), middleware de auth e tipos gerados
-│   ├── lib/                 # Regras de negócio, cálculos de eficiência/metas, exportação e server functions
-│   ├── routes/              # Rotas TanStack Start (públicas, _authenticated e API de ingestão)
-│   └── test/                # Suíte de testes unitários e de roteamento (Vitest)
+│   ├── assets/              # GERAIF logos and sign-in imagery
+│   ├── components/          # AppShell, plant/period selectors, tooltips, charts, and base UI
+│   ├── data/                # Simulated datasets and historical fallback
+│   ├── features/            # Domain screens (overview, monitoring, analysis, events, reports, settings)
+│   ├── hooks/               # Custom hooks (mobile detection, wheel zoom)
+│   ├── integrations/        # Supabase browser/server clients, auth middleware, and generated types
+│   ├── lib/                 # Business logic, efficiency/goal calculations, exports, and server functions
+│   ├── routes/              # TanStack Start routes (public, _authenticated, and ingest API)
+│   └── test/                # Unit and routing test suite (Vitest)
 ├── supabase/
-│   ├── config.toml          # ID do projeto Supabase
-│   └── migrations/          # Migrações adicionais do Supabase
-├── drizzle.config.ts        # Configuração do Drizzle Kit (PostgreSQL)
-├── package.json             # Dependências e scripts
-├── vite.config.ts           # Configuração do Vite + TanStack Start
-└── vitest.config.ts         # Configuração dos testes
+│   ├── config.toml          # Supabase project ID
+│   └── migrations/          # Additional Supabase migrations
+├── drizzle.config.ts        # Drizzle Kit configuration (PostgreSQL)
+├── package.json             # Dependencies and scripts
+├── vite.config.ts           # Vite + TanStack Start configuration
+└── vitest.config.ts         # Vitest configuration
 ```
 
 ---
 
-## Como Executar Localmente
+## Running Locally
 
-### Pré-requisitos
+### Prerequisites
 
-- Node.js (recomendado LTS) e `npm` (ou `bun`).
+- Node.js (LTS recommended) and `npm` (or `bun`).
 
-### Variáveis de Ambiente
+### Environment Variables
 
-Configure um arquivo `.env` na raiz do projeto com as variáveis do Supabase:
+Configure a `.env` file at the repository root with your Supabase client variables:
 
 ```env
-VITE_SUPABASE_PROJECT_ID="<seu-project-id>"
-VITE_SUPABASE_URL="<sua-supabase-url>"
-VITE_SUPABASE_PUBLISHABLE_KEY="<sua-publishable-key>"
+VITE_SUPABASE_PROJECT_ID="<your-project-id>"
+VITE_SUPABASE_URL="<your-supabase-url>"
+VITE_SUPABASE_PUBLISHABLE_KEY="<your-publishable-key>"
 ```
 
-Para rotas administrativas/ingestão no servidor e migrações via Drizzle, também são utilizadas no ambiente do servidor:
+Server-side admin/ingestion routes and Drizzle migrations also require:
 
-- `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` (usadas em `src/integrations/supabase/client.server.ts`)
-- `WEATHER_INGEST_TOKEN` (usada em `src/routes/api/public/weather/ingest.ts`)
-- `LOVABLE_DB_MIGRATION_URL` (usada em `drizzle.config.ts`)
+- `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (used in `src/integrations/supabase/client.server.ts`)
+- `WEATHER_INGEST_TOKEN` (used in `src/routes/api/public/weather/ingest.ts`)
+- `LOVABLE_DB_MIGRATION_URL` (used in `drizzle.config.ts`)
 
-### Instalação e Scripts
+### Installation & Scripts
 
 ```bash
-# Instalar dependências
+# Install dependencies
 npm install
 
-# Rodar em modo de desenvolvimento
+# Start development server
 npm run dev
 
-# Executar suíte de testes
+# Run test suite
 npm test
 
-# Verificar lint e formatação
+# Lint and format
 npm run lint
 npm run format
 
-# Gerar build de produção e visualizar localmente
+# Build for production and preview locally
 npm run build
 npm run preview
 ```
