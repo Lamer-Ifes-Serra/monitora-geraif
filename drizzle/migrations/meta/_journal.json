@@ -1,0 +1,160 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792430968468,
+      "tag": "0000_create_weather_readings",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792431387842,
+      "tag": "0001_add_local_time_weather",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792686447793,
+      "tag": "0002_weather_period_summary",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792690180739,
+      "tag": "0003_weather_period_series",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793201158191,
+      "tag": "0004_fast_weather_period_summary",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793204645702,
+      "tag": "0005_create_inverter_readings",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793206488515,
+      "tag": "0006_create_inverter_dc_readings",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794422031994,
+      "tag": "0007_inverter_period_aggregates",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795458653439,
+      "tag": "0008_restrict_inverter_reads_to_team",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795544315917,
+      "tag": "0009_weather_summary_daylight_irradiance",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795544741317,
+      "tag": "0010_weather_daylight_radiation_filter",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795621509338,
+      "tag": "0011_weather_daily_quality",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795621588658,
+      "tag": "0012_weather_daily_quality_daylight",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795706991388,
+      "tag": "0013_inverter_dc_elec_daily",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795798934885,
+      "tag": "0014_weather_received_counts",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795798984857,
+      "tag": "0015_weather_daily_receipt_integrity",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795799387562,
+      "tag": "0016_quality_historical_periods",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795800344312,
+      "tag": "0017_inverter_rls_single_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795801452332,
+      "tag": "0018_quality_mppt_gaps_outliers",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795802457158,
+      "tag": "0019_coverage_dead_strings",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795804691807,
+      "tag": "0020_ac_var_readings",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795805682564,
+      "tag": "0021_quality_all_gaps",
+      "breakpoints": true
+    }
+  ]
+}

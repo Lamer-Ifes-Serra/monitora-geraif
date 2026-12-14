@@ -1,0 +1,243 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * GERAIF design system — dark "control room" theme.
+ * Semantic energy colors: gen (geração), irr (irradiância), data, alert, crit, purple.
+ */
+
+@theme inline {
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-gen: var(--gen);
+  --color-irr: var(--irr);
+  --color-data: var(--data);
+  --color-alert: var(--alert);
+  --color-crit: var(--crit);
+  --color-purple: var(--purple);
+  --color-brand-red: var(--brand-red);
+  --color-brand-green: var(--brand-green);
+  --color-brand-white: var(--brand-white);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.155 0.022 255);
+  --foreground: oklch(0.96 0.008 250);
+  --card: oklch(0.195 0.026 255);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.205 0.028 255);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.86 0.17 92);
+  --primary-foreground: oklch(0.2 0.03 255);
+  --secondary: oklch(0.245 0.03 255);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.02 255);
+  --muted-foreground: oklch(0.65 0.03 255);
+  --accent: oklch(0.27 0.035 255);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.68 0.19 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.29 0.035 255);
+  --input: oklch(0.34 0.04 255);
+  --ring: oklch(0.86 0.17 92);
+
+  --gen: oklch(0.82 0.18 150);
+  --irr: oklch(0.85 0.16 85);
+  --data: oklch(0.8 0.13 210);
+  --alert: oklch(0.77 0.16 55);
+  --crit: oklch(0.7 0.18 22);
+  --purple: oklch(0.74 0.14 295);
+  --brand-red: oklch(0.55 0.21 27);
+  --brand-green: #8ced94;
+  --brand-white: #f4f5f0;
+
+  --sidebar: oklch(0.19 0.026 255);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.24 0.03 255);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --gradient-sun: linear-gradient(135deg, var(--irr), var(--alert));
+  --gradient-glow: radial-gradient(ellipse at top, color-mix(in oklab, var(--irr) 14%, transparent), transparent 60%);
+  --shadow-glow: none;
+  --workspace-edge: color-mix(in oklab, var(--foreground) 13%, var(--border));
+  --workspace-wash: linear-gradient(180deg, color-mix(in oklab, var(--data) 16%, var(--background)), color-mix(in oklab, var(--data) 7%, var(--background)) 50%, var(--background));
+  --workspace-shadow: -4px 0 18px color-mix(in oklab, var(--background) 45%, transparent);
+  --surface-edge-shadow: 0 2px 6px color-mix(in oklab, var(--background) 25%, transparent);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { color-scheme: dark; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--input); border-radius: 3px; }
+  .recharts-tooltip-wrapper { outline: none !important; }
+}
+
+@utility font-display { font-family: var(--font-display); }
+@utility bg-sun { background-image: var(--gradient-sun); }
+@utility shadow-glow { box-shadow: var(--shadow-glow); }
+@utility text-sun {
+  background-image: var(--gradient-sun);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(220%); }
+}
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: .7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Page children rise in sequence */
+@utility stagger {
+  & > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+  & > *:nth-child(2) { animation-delay: .06s; }
+  & > *:nth-child(3) { animation-delay: .12s; }
+  & > *:nth-child(4) { animation-delay: .18s; }
+  & > *:nth-child(5) { animation-delay: .24s; }
+  & > *:nth-child(n+6) { animation-delay: .3s; }
+}
+@utility animate-rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+@utility animate-spin-slow { animation: spin-slow 24s linear infinite; }
+@utility animate-ping-soft { animation: ping-soft 1.8s cubic-bezier(0,0,.2,1) infinite; }
+@utility shine {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute; inset: 0;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, color-mix(in oklab, var(--foreground) 10%, transparent), transparent);
+    animation: shimmer 3.5s ease-in-out infinite;
+  }
+}
+@utility card-hover {
+  transition: border-color .2s ease;
+  &:hover {
+    border-color: var(--input);
+  }
+}
+
+/* A single inset workspace overlaps the navigation edge; content stays unframed. */
+.workspace-frame {
+  position: relative;
+  min-width: 0;
+  margin: 8px 8px 8px -1px;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 16px;
+  background: var(--background);
+  box-shadow: var(--workspace-shadow);
+  isolation: isolate;
+}
+/* One continuous wash from the panel top to the end of the first content row. */
+.workspace-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--workspace-wash-h, 96px);
+  background: var(--workspace-wash);
+  pointer-events: none;
+  z-index: -1;
+}
+.metric-surface { box-shadow: var(--surface-edge-shadow); }
+@media (min-width: 1024px) {
+  .workspace-full { margin-left: 8px; }
+}
+@media (max-width: 1023px) {
+  .workspace-frame { margin: 6px; border-radius: 12px; }
+}
+@media (max-width: 639px) {
+  .workspace-frame { margin: 3px; border-radius: 8px; }
+}
+
+/* Motion is isolated to the public entry screen. */
+:root { --entry-overlay: linear-gradient(90deg, color-mix(in oklab,var(--background) 88%,transparent), color-mix(in oklab,var(--background) 42%,transparent) 55%, color-mix(in oklab,var(--background) 75%,transparent)); --entry-form-surface: color-mix(in oklab, var(--background) 60%, transparent); }
+.entry-shade { background:var(--entry-overlay); }
+.entry-main { min-height:calc(100svh - 170px); }
+.entry-photo { animation:entry-pan 22s ease-in-out infinite alternate; }
+.entry-intro { animation:entry-reveal 1.1s cubic-bezier(.16,1,.3,1) both; }
+.entry-form { background:var(--entry-form-surface); animation:entry-reveal 1.1s .18s cubic-bezier(.16,1,.3,1) both; }
+.entry-label { display:grid; gap:8px; font-size:12px; color:var(--foreground); }
+.entry-input { width:100%; height:46px; border:1px solid var(--input); border-radius:6px; background:color-mix(in oklab,var(--background) 65%,transparent); padding:12px; font:inherit; color:var(--foreground); outline:none; transition:border-color .2s; }
+.entry-email { padding-left:40px; }.entry-password { padding-left:40px; padding-right:44px; }
+.entry-input:focus { border-color:var(--data); }.entry-input::placeholder { color:var(--muted-foreground); }
+@keyframes entry-pan { from { transform:scale(1); } to { transform:scale(1.07) translateY(-1%); } }
+@keyframes entry-reveal { from { opacity:0; transform:translateY(25px); filter:blur(5px); } to { opacity:1; transform:translateY(0); filter:blur(0); } }
+.period-table-scroll { max-height:440px; overflow:auto; scrollbar-gutter:stable; }
+.period-table-scroll thead { position:sticky; top:0; z-index:1; background:var(--card); }
+@media (max-width:1023px) { .entry-main { min-height:auto; }.entry-intro { max-width:560px; }.entry-form { margin-bottom:20px; }.entry-shade { background:color-mix(in oklab,var(--background) 75%,transparent); } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+
+/* Centralized borderless presentation: preserve chart strokes and keyboard focus. */
+*, *::before, *::after {
+  border-width: 0 !important;
+}
+/* Opt-out: keeps its original accent edge. */
+.keep-border { border-left-width: 2px !important; }
+hr, [role="separator"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Pickers read as controls: a fill only, no edge (borders are removed globally). */
+.control-surface {
+  background-color: var(--secondary);
+}
