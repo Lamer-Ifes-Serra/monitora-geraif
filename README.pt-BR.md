@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Aplicação web desenvolvida para o monitoramento energético, meteorológico e operacional da usina fotovoltaica do projeto de Iniciação Científica (LAMER — IFES Campus Serra). A plataforma consolida dados de geração dos inversores, strings PV, estação meteorológica, análise de eficiência, qualidade de dados e geração de relatórios.
+Aplicação web desenvolvida para o monitoramento energético, meteorológico e operacional da usina fotovoltaica do projeto de Iniciação Científica (LAMER / GERA — IFES Campus Serra). A plataforma consolida dados de geração dos inversores, strings PV, estação meteorológica, análise de eficiência, qualidade de dados e geração de relatórios.
 
 ---
 

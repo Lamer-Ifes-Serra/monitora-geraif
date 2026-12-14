@@ -2,7 +2,7 @@
 
 [Português (PT-BR)](README.pt-BR.md)
 
-Web application developed for energy, meteorological, and operational monitoring of the photovoltaic plant in the Scientific Initiation research project (LAMER — IFES Campus Serra). The platform consolidates inverter generation data, PV strings, weather station observations, efficiency analysis, data quality checks, and report generation.
+Web application developed for energy, meteorological, and operational monitoring of the photovoltaic plant in the Scientific Initiation research project (LAMER / GERA — IFES Campus Serra). The platform consolidates inverter generation data, PV strings, weather station observations, efficiency analysis, data quality checks, and report generation.
 
 ---
 
