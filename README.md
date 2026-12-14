@@ -104,6 +104,8 @@ Real AC/DC inverter readings are aggregated server-side into 15-minute blocks al
 ## Project Structure
 
 ```text
+├── docs/
+│   └── ARCHITECTURE.md      # Technical architecture notes and data-flow conventions
 ├── drizzle/
 │   └── migrations/          # Versioned SQL migrations (weather, inverters, and data quality)
 ├── public/                  # Static assets (favicon, robots.txt)

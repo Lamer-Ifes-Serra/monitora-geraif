@@ -104,6 +104,8 @@ As leituras reais AC/DC dos inversores são agregadas no servidor em blocos de 1
 ## Estrutura do Projeto
 
 ```text
+├── docs/
+│   └── ARCHITECTURE.md      # Notas de arquitetura técnica e convenções de fluxo de dados
 ├── drizzle/
 │   └── migrations/          # Migrações SQL versionadas (schema meteorológico, inversores e qualidade)
 ├── public/                  # Arquivos estáticos (favicon, robots.txt)
