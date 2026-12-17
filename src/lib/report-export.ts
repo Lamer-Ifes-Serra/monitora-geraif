@@ -45,15 +45,15 @@ export function exportReportPdf(report: ReportData, title: string, period: strin
   } else {
     tables.push(report.columns);
   }
-  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(fileName(title, period, 'pdf'))}</title><style>
+  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(fileName(title, period, 'pdf'))}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"><style>
   @page{size:A4 ${report.columns.length > 7 || report.type === 'qualidade' ? 'landscape' : 'portrait'};margin:14mm}
-  body{font-family:Manrope,Arial,sans-serif;color:#0f172a;font-size:10px;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:Montserrat,Arial,sans-serif;color:#0f172a;font-size:10px;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #f59e0b;padding-bottom:8px;margin-bottom:12px}
   .brand{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
   .brand .mark{height:58px;width:auto;max-width:100%;object-fit:contain;display:block}
   h1{font-size:15px;margin:0 0 2px}.muted{color:#475569}
   .kpis{display:grid;grid-template-columns:repeat(${Math.min(report.summary.length, 6)},1fr);gap:8px;margin:12px 0}
-  .kpi{border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px}.kpi b{display:block;font-size:13px;font-family:'JetBrains Mono',monospace}
+  .kpi{border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px}.kpi b{display:block;font-size:13px;font-variant-numeric:tabular-nums}
   table{width:100%;border-collapse:collapse;${report.type === 'qualidade' ? 'table-layout:fixed;' : ''}}th,td{border-bottom:1px solid #e2e8f0;padding:4px 6px;text-align:left;white-space:nowrap;vertical-align:top}
   th{background:#f1f5f9;font-weight:600}th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}thead{display:table-header-group}tr{break-inside:avoid}
   ${report.type === 'qualidade' ? 'th,td{white-space:normal;overflow-wrap:break-word}th:nth-child(1){width:21%}th:nth-child(2){width:17%}th:nth-child(3),th:nth-child(4){width:17%}th:nth-child(5){width:11%}th:nth-child(6){width:17%}' : ''}

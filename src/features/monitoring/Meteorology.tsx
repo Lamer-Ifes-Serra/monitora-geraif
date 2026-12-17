@@ -40,7 +40,7 @@ export default function Meteorology() {
   const selectedMetrics = inspected === 'ghi' ? choose('ghi_pyra', 'ghi_net') : WEATHER_METRICS.filter(m => m.key === inspected);
   const selectedLabel = options.find(o => o.key === inspected)?.label ?? '';
   const shown: WeatherSeriesView = bars && view.avg && view.extremes ? { ...view, extremes: false } : view;
-  const toggle = (key: keyof WeatherSeriesView, label: string) => <label className="flex cursor-pointer items-center gap-2"><Checkbox checked={shown[key]} onCheckedChange={v => setView(s => {
+  const toggle = (key: keyof WeatherSeriesView, label: string) => <label className="flex cursor-pointer items-center gap-2"><Checkbox className="weather-series-toggle rounded-full" checked={shown[key]} onCheckedChange={v => setView(s => {
     const next = { ...(bars && s.avg && s.extremes ? { ...s, extremes: false } : s), [key]: v === true };
     if (bars && v === true && key === 'avg') next.extremes = false;
     if (bars && v === true && key === 'extremes') next.avg = false;

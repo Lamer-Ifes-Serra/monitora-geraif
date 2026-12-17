@@ -25,7 +25,7 @@ export function DataloggerStatus() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button type="button" aria-label="Status do datalogger" className="flex items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5 text-[11px] transition-colors hover:border-input">
+        <button type="button" aria-label="Status do datalogger" className="flex h-9 items-center gap-2 rounded-md border border-border bg-card px-3 text-xs font-medium transition-colors hover:border-input">
           <span className="relative flex h-2 w-2">
             <span className={`absolute inset-0 rounded-full ${stale ? 'bg-alert' : 'bg-gen'} animate-ping-soft`} />
             <span className={`relative h-2 w-2 rounded-full ${stale ? 'bg-alert' : 'bg-gen'}`} />

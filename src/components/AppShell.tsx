@@ -94,7 +94,7 @@ function Sidebar({ onNav, onCollapse }: { onNav?: () => void; onCollapse?: () =>
         {mainNav.map((n) => "items" in n ? (
           <div key={n.label}>
             <Button variant="ghost" aria-expanded={!closed[n.label]} onClick={(e) => { e.stopPropagation(); setClosed((c) => ({ ...c, [n.label]: !c[n.label] })); }}
-              className="flex h-9 w-full items-center justify-between px-3 py-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/80 transition-colors duration-300 ease-in-out hover:text-foreground [&>span>svg]:size-6">
+              className="flex h-9 w-full items-center justify-between px-3 py-2 text-[13px] font-medium tracking-normal text-muted-foreground transition-colors duration-300 ease-in-out hover:text-foreground [&>span>svg]:size-6">
               <span className="flex items-center gap-2">{(() => { const Icon = n.icon; const groupActive = n.items.some((i) => pathname.startsWith(i.to)); return <Icon strokeWidth={1.6} className={`size-6 shrink-0 transition-colors duration-300 ease-in-out ${groupActive ? "text-brand-green" : "text-muted-foreground"}`} />; })()}{n.label}</span><ChevronDown className={`h-3 w-3 transition-transform duration-300 ease-in-out ${closed[n.label] ? "-rotate-90" : ""}`} />
             </Button>
             <div className={`grid transition-all duration-300 ${closed[n.label] ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}>
@@ -144,6 +144,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   // Página efetivamente renderizada; difere de pathname enquanto a próxima carrega.
   const shownPath = useRouterState({ select: (s) => s.resolvedLocation?.pathname ?? s.location.pathname });
+  const navigating = useRouterState({ select: (s) => s.status === 'pending' });
   const title = flat.find((i) => pathname.startsWith(i.to))?.label ?? "GERAIF";
 
   const [mobile, setMobile] = useState(false);
@@ -211,7 +212,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <DataloggerStatus />
           </div>
         </header>
-        <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto">{shownPath !== pathname ? <PageSkeleton path={pathname} /> : <PageLoadGate key={shownPath} path={shownPath}>{children}</PageLoadGate>}</main>
+        <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto">{navigating || shownPath !== pathname ? <PageSkeleton path={pathname} /> : <PageLoadGate key={shownPath} path={shownPath}>{children}</PageLoadGate>}</main>
       </div>
     </div>
   );

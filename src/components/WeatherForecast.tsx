@@ -49,7 +49,7 @@ export function WeatherForecast({ date }: { date?: string | undefined } = {}) {
 
   return (
 <Popover open={weatherOpen} onOpenChange={setWeatherOpen}><div className="ml-auto relative">
-          <PopoverTrigger asChild><Button variant="ghost" aria-label="Previsão do tempo" className={`h-auto min-h-14 w-full max-w-sm items-center gap-3 rounded-lg border px-3 py-3 transition-all ${weatherOpen ? 'bg-accent border-data' : 'bg-card border-border hover:border-input'}`}>
+          <PopoverTrigger asChild><Button variant="ghost" aria-label="Previsão do tempo" className={`h-12 w-full max-w-sm items-center gap-3 rounded-lg border px-3 py-0 transition-all ${weatherOpen ? 'bg-accent border-data' : 'bg-card border-border hover:border-input'}`}>
             <span className="h-8 w-8 shrink-0 rounded-md bg-irr/10 text-irr flex items-center justify-center">
               <Icon name={weather?.code === 0 ? 'sun' : 'weather'} className="h-4 w-4" />
             </span>

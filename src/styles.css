@@ -10,9 +10,9 @@
  */
 
 @theme inline {
-  --font-sans: "Manrope", system-ui, sans-serif;
-  --font-display: "Sora", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-mono: "Montserrat", system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -232,6 +232,10 @@
 }
 /* Opt-out: keeps its original accent edge. */
 .keep-border { border-left-width: 2px !important; }
+.weather-series-toggle {
+  border-width: 1px !important;
+  border-color: var(--muted-foreground);
+}
 hr, [role="separator"] {
   background: transparent !important;
   box-shadow: none !important;
