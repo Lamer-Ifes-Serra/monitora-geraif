@@ -109,6 +109,8 @@ Real AC/DC inverter readings are aggregated server-side into 15-minute blocks al
 ├── drizzle/
 │   └── migrations/          # Versioned SQL migrations (weather, inverters, and data quality)
 ├── public/                  # Static assets (favicon, robots.txt)
+├── scripts/
+│   └── importar-lovable.ps1 # Syncs future Lovable .zip exports while preserving repo docs
 ├── src/
 │   ├── assets/              # GERAIF logos and sign-in imagery
 │   ├── components/          # AppShell, plant/period selectors, tooltips, charts, and base UI

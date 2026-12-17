@@ -109,6 +109,8 @@ As leituras reais AC/DC dos inversores são agregadas no servidor em blocos de 1
 ├── drizzle/
 │   └── migrations/          # Migrações SQL versionadas (schema meteorológico, inversores e qualidade)
 ├── public/                  # Arquivos estáticos (favicon, robots.txt)
+├── scripts/
+│   └── importar-lovable.ps1 # Importa novos .zip do Lovable preservando READMEs e docs
 ├── src/
 │   ├── assets/              # Logotipos GERAIF e imagem da tela de entrada
 │   ├── components/          # AppShell, seletor de usina/período, tooltips, gráficos e UI base

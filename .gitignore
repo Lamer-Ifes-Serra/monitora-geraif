@@ -30,3 +30,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Lovable internal / template docs
+.lovable/
+AGENTS.md
+roadmap.md
+src/routes/README.md
